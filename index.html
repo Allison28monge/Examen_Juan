@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Habilidades GitHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Analizador de Habilidades GitHub</h1>
+            <p class="subtitle">Analiza las habilidades de programación de usuarios de GitHub</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="username" placeholder="Ingresa el usuario de GitHub">
+                <button id="searchBtn">Buscar</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Cargando datos...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="results" class="results hidden">
+            <!-- Información del Usuario -->
+            <div class="user-card">
+                <img id="userAvatar" src="" alt="Avatar">
+                <div class="user-info">
+                    <h2 id="userName"></h2>
+                    <p id="userBio"></p>
+                    <div class="user-stats">
+                        <span><strong>Repos:</strong> <span id="userRepos"></span></span>
+                        <span><strong>Seguidores:</strong> <span id="userFollowers"></span></span>
+                        <span><strong>Siguiendo:</strong> <span id="userFollowing"></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtro de Lenguaje -->
+            <div class="language-filter">
+                <label for="languageSelect">Filtrar por lenguaje:</label>
+                <select id="languageSelect">
+                    <option value="all">Todos los lenguajes</option>
+                </select>
+            </div>
+
+            <!-- Estadísticas de Lenguajes -->
+            <div class="stats-section">
+                <h3>Estadísticas por Lenguaje</h3>
+                <div id="languageStats" class="language-stats"></div>
+            </div>
+
+            <!-- Repositorios -->
+            <div class="repos-section">
+                <h3>Repositorios</h3>
+                <div id="reposList" class="repos-list"></div>
+            </div>
+
+            <!-- Actividad Reciente -->
+            <div class="activity-section">
+                <h3>Actividad Reciente (Commits)</h3>
+                <div id="activityList" class="activity-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
